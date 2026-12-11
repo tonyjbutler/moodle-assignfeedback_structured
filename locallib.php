@@ -338,14 +338,14 @@ class assign_feedback_structured extends assign_feedback_plugin {
         }
 
         $fields = [];
-        foreach ($criteria as $criterion) {
+        foreach ($criteria as $key => $criterion) {
             if (!empty($criterion->description)) {
                 $description = get_string('criterionheader', 'assignfeedback_structured',
                         ['name' => $criterion->name, 'desc' => $criterion->description]);
             } else {
                 $description = $criterion->name;
             }
-            $fields[$criterion->name] = $description;
+            $fields[$key] = $description;
         }
 
         return $fields;
@@ -366,7 +366,7 @@ class assign_feedback_structured extends assign_feedback_plugin {
         $feedbackcomments = $this->get_feedback_comments($gradeid);
 
         foreach ($criteria as $key => $criterion) {
-            if ($name == $criterion->name) {
+            if ($name == $key) {
                 $commenttext = !empty($feedbackcomments[$key]) ? $feedbackcomments[$key]->commenttext : '';
                 return $commenttext;
             }
@@ -393,7 +393,7 @@ class assign_feedback_structured extends assign_feedback_plugin {
         $feedbackcomments = $this->get_feedback_comments($gradeid);
 
         foreach ($criteria as $key => $criterion) {
-            if ($name == $criterion->name) {
+            if ($name == $key) {
                 if (!empty($feedbackcomments[$key])) {
                     $feedbackcomments[$key]->commenttext = $value;
                     return $DB->update_record('assignfeedback_structured', $feedbackcomments[$key]);
